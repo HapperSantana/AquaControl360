@@ -60,7 +60,9 @@ export function defaultMessage(status) {
 }
 
 function buildUrl(path, query) {
-  const url = new URL(`${API_BASE_URL}${path.startsWith("/") ? path : `/${path}`}`);
+  // La base puede ser relativa ("/api", mismo dominio que el frontend); se
+  // resuelve contra el origen actual para que new URL() no la rechace.
+  const url = new URL(`${API_BASE_URL}${path.startsWith("/") ? path : `/${path}`}`, window.location.origin);
   if (query) {
     Object.entries(query).forEach(([key, value]) => {
       if (value === undefined || value === null || value === "") return;

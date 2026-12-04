@@ -1,0 +1,12 @@
+{
+  "apps": [
+    {
+      "app_id": "app_3820b43c-57a3-4755-8a2e-c84173091690",
+      "org_id": "user_917169e1-3bdd-4155-b9a0-d919477870f6",
+      "deploy_url": "https://github.com/HapperSantana/AquaControl360.git",
+      "git_ssh_url": "https://github.com/HapperSantana/AquaControl360.git",
+      "name": "AquaControl360-staging",
+      "alias": "AquaControl360-staging"
+    }
+  ]
+}

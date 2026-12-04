@@ -1,0 +1,13 @@
+{
+  "name": "aquacontrol360",
+  "version": "0.9.0",
+  "private": true,
+  "description": "AquaControl 360 — despliegue conjunto: el backend sirve la API y el frontend compilado.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "npm --prefix backend ci --omit=dev && npm --prefix frontend ci --include=dev && VITE_API_URL=${VITE_API_URL:-/api} npm --prefix frontend run build",
+    "start": "node backend/src/server.js"
+  }
+}

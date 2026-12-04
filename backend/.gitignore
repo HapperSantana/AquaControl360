@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*.local
+npm-debug.log*
+.DS_Store
+coverage/
+# Archivos privados cargados y reportes generados
+storage/**
+!storage/**/.gitkeep
+docs/
+migrations/
+postman/
+*.md

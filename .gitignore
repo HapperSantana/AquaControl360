@@ -1,0 +1,47 @@
+# Dependencias y builds
+node_modules/
+
+# frontend
+frontend/dist/
+frontend/node_modules
+frontend/.env.local
+frontend/.env.*.local
+frontend/.env.smoke.local
+frontend/*.log
+
+
+# backend
+backend/node_modules/
+backend/.env
+backend/.env.*.local
+backend/npm-debug.log*
+backend/.DS_Store
+backend/coverage/
+# Archivos privados cargados y reportes generados
+backend/storage/**
+backend/!storage/**/.gitkeep
+backend/docs/
+backend/migrations/
+backend/postman/
+backend/*.md
+
+
+# Variables de entorno y credenciales (nunca se suben)
+.env
+.env.*
+!.env.example
+
+# Archivos generados por la app (estudios, imágenes, PDFs).
+# En Clever Cloud esta ruta es el punto de montaje del FS Bucket y no debe existir en el repo.
+backend/storage/
+storage-files/
+
+# Respaldos y volcados de base de datos
+*.sql.gz
+dumps/
+
+# Varios
+*.log
+.DS_Store
+Thumbs.db
+*.md

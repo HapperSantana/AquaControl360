@@ -18,6 +18,14 @@ export const pool = mysql.createPool({
   keepAliveInitialDelay: 0
 });
 
+// Si una instancia termina sin cerrar el pool (p. ej. un redeploy en Clever
+// Cloud), MySQL conserva sus sesiones hasta wait_timeout (8 h por defecto) y
+// ocupan el límite de conexiones del plan. Con 10 minutos esas sesiones
+// huérfanas se liberan solas; el pool descarta las conexiones que MySQL cierra.
+pool.pool.on("connection", (connection) => {
+  connection.query("SET SESSION wait_timeout = 600");
+});
+
 export async function verifyDatabaseConnection() {
   const [rows] = await pool.query(
     "SELECT DATABASE() AS database_name, VERSION() AS mysql_version"

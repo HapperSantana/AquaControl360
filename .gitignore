@@ -45,3 +45,4 @@ dumps/
 .DS_Store
 Thumbs.db
 *.md
+.clever.json
